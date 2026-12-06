@@ -1,42 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello</title>
+  <title>evetheodorov · 项目制作集锦</title>
+  <meta name="description" content="项目制作集锦，这里会存放一些日常的 idea，渐进式更新中...">
+  <link rel="icon" href="./favicon.ico?v=2" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Regular.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Semibold.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Bold.min.css">
+
+  <link rel="stylesheet" href="./assets/style.css">
+  <noscript>
+    <style>
+      .preloader {
+        display: none !important;
+      }
+
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 
-<style>
-  * {
-    font-family: 'MiSans', sans-serif;
-  }
-  
-  .heading {
-    color: #050505;
-  }
+<body class="page-body page-body--light-blue home-page home-page--loading" data-page="home" data-root="./">
+  <!-- 全屏开场加载遮罩（文案、时长与开关全部在 assets/config.js 中配置） -->
+  <div class="preloader" role="status" aria-live="polite">
+    <div class="preloader__top">
+      <span class="preloader__label">LOADING</span>
+      <button class="preloader__skip" type="button">SKIP →</button>
+    </div>
 
-  .description {
-    color: #333;
-  }
+    <div class="preloader__center">
+      <div class="preloader__brand-wrap">
+        <p class="preloader__brand">Hello World</p>
+      </div>
+    </div>
 
-  .code-wrapper {
-    font-family: 'JetBrains Mono', sans-serif;
-    background-color: #fafafa;
-    width: fit-content;
-    padding: 10px;
-    border-radius: 5px;
-  }
-</style>
-
-<body>
-  <h1 class="heading">Hello World!</h1>
-
-  <p class="description">This is my first page.</p>
-
-  <div class="code-wrapper">
-    <code>console.log('Hello World!')</code>
+    <div class="preloader__bottom">
+      <p class="preloader__message">即将与 evetheodorov 相见</p>
+      <div class="preloader__meta">
+        <span class="preloader__percent">00%</span>
+        <span class="preloader__hint">SPACE</span>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__bar"></div>
+      </div>
+    </div>
   </div>
+
+  <!-- 背景装饰与可配置背景图容器 -->
+  <div class="page-bg-backdrop" aria-hidden="true"></div>
+  <div class="page-bg-grid" aria-hidden="true"></div>
+  <div class="home-ambient-orb" aria-hidden="true"></div>
+
+  <!-- 首页主版心 -->
+  <div class="page-shell">
+    <header class="page-header reveal-item">
+      <div class="page-header__status">
+        <span class="page-header__dot" aria-hidden="true"></span>
+        <span class="page-header__status-text">Hello world!</span>
+      </div>
+      <span class="page-header__aside">你好世界！</span>
+    </header>
+
+    <main class="page-main">
+      <section class="page-hero reveal-item reveal-item--delay-1" aria-label="站点介绍">
+        <h1 class="page-hero__title page-hero__title--xl">evetheodorov</h1>
+        <div class="home-hero__intro">
+          <h2 class="page-hero__subtitle home-hero__subtitle">项目制作集锦</h2>
+          <p class="page-hero__desc">
+            这里会存放一些日常的 idea，渐进式更新中...
+          </p>
+        </div>
+      </section>
+
+      <section class="directory-section reveal-item reveal-item--delay-2" aria-label="项目列表">
+        <h2 class="sr-only">项目列表</h2>
+        <nav class="directory-list" aria-label="项目跳转导航">
+          <a class="directory-item" href="./countdown/" target="_blank" rel="noopener noreferrer">
+            <span class="directory-item__index">01</span>
+            <div class="directory-item__body">
+              <div class="directory-item__heading">
+                <h3 class="directory-item__title">Countdown</h3>
+                <span class="directory-item__path">/countdown</span>
+              </div>
+              <p class="directory-item__desc">倒计时工具，默认展示距离新的一年的倒计时，也可以自由选择倒计时时间</p>
+            </div>
+            <div class="directory-item__action">
+              <span class="directory-item__arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="directory-item" href="https://evetheodorov.github.io/site/" target="_blank"
+            rel="noopener noreferrer">
+            <span class="directory-item__index">02</span>
+            <div class="directory-item__body">
+              <div class="directory-item__heading">
+                <h3 class="directory-item__title">蓝海导航</h3>
+                <span class="directory-item__path">/site</span>
+              </div>
+              <p class="directory-item__desc">个人常用网站汇总导航页</p>
+            </div>
+            <div class="directory-item__action">
+              <span class="directory-item__arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="page-footer reveal-item reveal-item--delay-3">
+      <div class="page-footer__meta">
+        <span class="page-footer__prefix">Co-created with AI &amp; </span><a
+          class="page-footer__link page-footer__collab-link" href="https://github.com/xingshi012" target="_blank"
+          rel="noopener noreferrer">xingshi_012</a>
+        <span class="page-footer__sep" aria-hidden="true">·</span>
+        <a class="page-footer__link page-footer__repo-link"
+          href="https://github.com/evetheodorov/evetheodorov.github.io" target="_blank"
+          rel="noopener noreferrer">GitHub</a>
+        <span class="page-footer__sep" aria-hidden="true">·</span>
+        <a class="page-footer__link page-footer__inspirations-link" href="./inspirations/" target="_blank"
+          rel="noopener noreferrer">灵感参考</a>
+      </div>
+      <span class="page-footer__aside">本站已运行 0 天 00 时 00 分 00 秒</span>
+    </footer>
+  </div>
+
+  <script src="./assets/config.js"></script>
+  <script src="./assets/main.js"></script>
 </body>
 
 </html>
