@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Inspirations 子页面专属样式
+   复用 ../assets/style.css 的 1200px 版心、页头、Hero 与页脚样式
+   按“局部容器 -> 卡片主体 -> 卡片细节 -> 响应式适配”组织
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 灵感卡片网格布局 (Inspiration Grid)
+   ========================================================================== */
+
+.inspiration-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+
+/* ==========================================================================
+   2. 灵感卡片组件 (Inspiration Card)
+   ========================================================================== */
+
+.inspiration-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  box-shadow: 0 12px 30px -18px rgba(37, 99, 235, 0.22);
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.35s ease;
+}
+
+.inspiration-card:hover,
+.inspiration-card:focus-visible {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: 0 20px 38px -18px rgba(37, 99, 235, 0.32);
+}
+
+/* ---------- 2.1 卡片顶部序号与标签 ---------- */
+
+.inspiration-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inspiration-card__index {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(59, 130, 246, 0.55);
+}
+
+.inspiration-card__badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+}
+
+/* ---------- 2.2 卡片正文信息 ---------- */
+
+.inspiration-card__heading {
+  margin: 4px 0 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blue-ink);
+}
+
+.inspiration-card__url {
+  font-size: 0.84rem;
+  color: var(--blue-sky);
+  word-break: break-all;
+}
+
+.inspiration-card__note {
+  margin: 4px 0 0;
+  flex: 1 1 auto;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--blue-muted);
+}
+
+/* ---------- 2.3 卡片底部跳转条 ---------- */
+
+.inspiration-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+}
+
+.inspiration-card__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  font-size: 1rem;
+  transition: transform 0.35s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
+}
+
+.inspiration-card:hover .inspiration-card__arrow,
+.inspiration-card:focus-visible .inspiration-card__arrow {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: #ffffff;
+  transform: rotate(-45deg);
+}
+
+
+/* ==========================================================================
+   3. 响应式适配 (Responsive)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .inspiration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .inspiration-grid {
+    grid-template-columns: 1fr;
+  }
+}
