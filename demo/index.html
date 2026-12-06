@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo | evetheodorov</title>
+  <meta name="description" content="这是一个 demo 页面，用来复制创建新页面使用">
+  <link rel="icon" href="../favicon.ico?v=2" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Regular.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Semibold.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Bold.min.css">
+
+  <!-- 先加载整站通用样式，再加载本页专属样式 -->
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="page-body page-body--light-blue demo-page" data-page="demo" data-root="../">
+  <div class="page-bg-backdrop" aria-hidden="true"></div>
+  <div class="page-bg-grid" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="page-header">
+      <a class="back-pill" href="../">
+        <span class="back-pill__icon" aria-hidden="true">←</span>
+        <span class="back-pill__text">返回 evetheodorov</span>
+      </a>
+      <span class="page-header__aside">DEMO</span>
+    </header>
+
+    <main class="page-main">
+      <section class="page-hero demo-hero" aria-label="页面简介">
+        <h1 class="page-hero__title demo-hero__heading">demo</h1>
+        <p class="page-hero__desc demo-hero__desc">这是一个 demo 页面，用来复制创建新页面使用</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span class="page-footer__meta">evetheodorov template</span>
+      <span class="page-footer__aside">evetheodorov / demo</span>
+    </footer>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/main.js"></script>
+  <script src="./main.js"></script>
+</body>
+
+</html>
