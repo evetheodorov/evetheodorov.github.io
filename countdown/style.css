@@ -1,0 +1,565 @@
+/* ==========================================================================
+   Countdown 子页面专属样式 (海天背景图 · Liquid Glass 液态玻璃质感)
+   复用 ../assets/style.css 的 .page-shell / .page-header / .page-footer 等结构
+   按“页面主题变量 -> 通用组件覆写 -> 核心面板 -> 表单设置 -> 页脚时钟 -> 动效与响应”组织
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 页面主题变量与背景覆写 (Theme Variables & Backdrop)
+   ========================================================================== */
+
+.countdown-page {
+    --page-bg-image: url("../assets/countdown-bg.jpg");
+    --page-border: rgba(255, 255, 255);
+    --page-muted: rgba(240, 248, 255, 0.78);
+
+    --glass-bg: rgba(255, 255, 255, 0.14);
+    --glass-surface: linear-gradient(155deg,
+            rgba(255, 255, 255, 0.34) 0%,
+            rgba(255, 255, 255, 0.08) 48%,
+            rgba(255, 255, 255, 0.16) 100%);
+    --glass-border: rgba(255, 255, 255, 0.48);
+    --glass-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+        inset 1px 0 2px rgba(255, 255, 255, 0.38),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        0 18px 42px -14px rgba(8, 24, 56, 0.35);
+
+    --ink-primary: #ffffff;
+    --ink-secondary: rgba(255, 255, 255, 0.88);
+    --ink-muted: rgba(240, 248, 255, 0.78);
+
+    --font-family: var(--zh-font), sans-serif;
+
+    background-color: #6c96bb;
+    color: var(--ink-primary);
+}
+
+
+/* ==========================================================================
+   2. 通用布局与页头/标题玻璃化覆写 (Shared Block Overrides)
+   ========================================================================== */
+
+.countdown-page .page-header {
+    border-bottom-color: rgba(255, 255, 255, 0.24);
+}
+
+.countdown-page .page-main {
+    gap: clamp(20px, 3vh, 30px);
+}
+
+.countdown-page .back-pill {
+    background-color: var(--glass-bg);
+    background-image: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    color: var(--ink-secondary);
+}
+
+.countdown-page .back-pill:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.78);
+    color: #ffffff;
+}
+
+.countdown-hero__title {
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #ffffff;
+}
+
+
+/* ==========================================================================
+   3. 倒计时主面板与 Liquid Glass 通用表面 (Board & Glass Surfaces)
+   ========================================================================== */
+
+.countdown-unit,
+.countdown-status,
+.countdown-progress,
+.countdown-controls {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--glass-bg);
+    background-image: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.countdown-unit>*,
+.countdown-status>*,
+.countdown-progress>*,
+.countdown-controls>* {
+    position: relative;
+    z-index: 1;
+}
+
+.countdown-board {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(10px, 2vw, 22px);
+}
+
+/* ---------- 3.1 倒计时数字单元卡片（无 hover 位移动画） ---------- */
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(22px, 3.4vh, 36px) 14px;
+    border-radius: 26px;
+}
+
+.countdown-unit--seconds {
+    border-color: rgba(255, 255, 255, 0.66);
+}
+
+.countdown-unit__value {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+}
+
+.countdown-unit--seconds .countdown-unit__value {
+    color: #f0f9ff;
+}
+
+.countdown-unit__label {
+    margin-top: 12px;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+}
+
+/* ---------- 3.2 卡片间双圆点分隔符（纯透明度呼吸显隐） ---------- */
+
+.countdown-sep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 2px;
+    user-select: none;
+}
+
+.countdown-sep__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    animation: countdownDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes countdownDotPulse {
+
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.95;
+    }
+}
+
+
+/* ==========================================================================
+   4. 状态提示与进度条 (Status & Progress)
+   ========================================================================== */
+
+.countdown-status {
+    padding: 14px 22px;
+    border-radius: 24px;
+    font-size: 0.94rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+.countdown-status[hidden] {
+    display: none;
+}
+
+.countdown-progress {
+    padding: 18px 24px;
+    border-radius: 24px;
+}
+
+.countdown-progress__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+}
+
+.countdown-progress__percent {
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.countdown-progress__track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 2px rgba(8, 24, 56, 0.2);
+    overflow: hidden;
+}
+
+.countdown-progress__fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.75), #ffffff);
+    transition: width 0.4s ease;
+}
+
+
+/* ==========================================================================
+   5. 目标时间设置区 (Controls & Inputs)
+   ========================================================================== */
+
+.countdown-controls {
+    padding: clamp(20px, 2.8vh, 28px) clamp(20px, 3vw, 30px);
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.countdown-controls__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.countdown-controls__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.countdown-controls__subtitle {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+}
+
+.countdown-controls__reset {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.countdown-controls__reset:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+.countdown-controls__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+/* ---------- 5.1 表单字段与日期时间输入 ---------- */
+
+.countdown-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.countdown-field__heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.2;
+}
+
+.countdown-field__label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+}
+
+.countdown-datetime {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.countdown-date {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.countdown-date:focus-within {
+    border-color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.countdown-date--invalid {
+    border-color: #fca5a5;
+}
+
+.countdown-date__input {
+    width: 100%;
+    min-width: 120px;
+    padding: 10px 8px 10px 14px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-date__input::placeholder {
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.countdown-date__input:focus {
+    outline: none;
+}
+
+.countdown-date__picker-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    height: 100%;
+    border: none;
+    border-radius: 0 14px 14px 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.countdown-date__picker-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.countdown-date__native {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.countdown-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.countdown-time:focus-within {
+    border-color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.countdown-time__seg {
+    width: 2.1em;
+    padding: 10px 2px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.countdown-time__seg:focus {
+    outline: none;
+}
+
+.countdown-time__colon {
+    font-weight: 700;
+    color: var(--ink-muted);
+    user-select: none;
+}
+
+.countdown-field__input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.countdown-field__input::placeholder {
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.countdown-field__input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+
+/* ==========================================================================
+   6. 页脚实时时钟与传统历法 (Footer Clock)
+   固定数字宽度，防止每秒数字变化引起右侧传统日历轻微抖动
+   ========================================================================== */
+
+.countdown-page .page-footer {
+    color: var(--ink-secondary);
+}
+
+.countdown-clock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+}
+
+.countdown-clock__time {
+    display: inline-block;
+    width: 19ch;
+    font-family: var(--en-font), var(--zh-font), sans-serif;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.countdown-clock__sep {
+    margin: 0 6px;
+    opacity: 0.72;
+}
+
+
+/* ==========================================================================
+   7. 到点庆祝动画与响应式适配 (Animations & Responsive)
+   ========================================================================== */
+
+.countdown-celebrate-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.countdown-board--arrived .countdown-unit {
+    animation: countdownArrivePulse 0.9s var(--ease-out-expo) both;
+}
+
+.countdown-board--arrived .countdown-unit:nth-child(3) {
+    animation-delay: 0.06s;
+}
+
+.countdown-board--arrived .countdown-unit:nth-child(5) {
+    animation-delay: 0.12s;
+}
+
+.countdown-board--arrived .countdown-unit:nth-child(7) {
+    animation-delay: 0.18s;
+}
+
+@keyframes countdownArrivePulse {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.045);
+        border-color: rgba(255, 255, 255, 0.92);
+        box-shadow:
+            inset 0 2px 2px rgba(255, 255, 255, 0.95),
+            0 0 0 6px rgba(255, 255, 255, 0.2),
+            0 20px 44px -14px rgba(10, 28, 62, 0.45);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.countdown-status--arrived {
+    animation: countdownBannerPop 0.55s var(--ease-out-expo) both;
+}
+
+@keyframes countdownBannerPop {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 760px) {
+    .countdown-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .countdown-sep {
+        display: none;
+    }
+
+    .countdown-controls__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-datetime {
+        flex-direction: column;
+    }
+
+    .countdown-time {
+        justify-content: center;
+    }
+}

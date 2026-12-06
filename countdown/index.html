@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>倒计时工具 | evetheodorov Countdown</title>
+  <meta name="description" content="倒计时工具，默认展示距离新的一年的倒计时，也可以自由选择倒计时时间。">
+  <link rel="icon" href="../favicon.ico?v=2" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Regular.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Semibold.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Bold.min.css">
+
+  <!-- 先加载整站通用样式，再加载本页专属样式 -->
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="page-body page-body--has-bg countdown-page" data-page="countdown" data-root="../">
+  <!-- 背景图容器（图片路径在 assets/config.js 的 countdown.backgroundImage 中配置） -->
+  <div class="page-bg-backdrop" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="page-header">
+      <a class="back-pill" href="../">
+        <span class="back-pill__icon" aria-hidden="true">←</span>
+        <span class="back-pill__text">返回 evetheodorov</span>
+      </a>
+
+      <span class="page-header__aside">COUNTDOWN</span>
+    </header>
+
+    <main class="page-main">
+      <section class="page-hero page-hero--center" aria-label="倒计时标题">
+        <h1 class="page-hero__title countdown-hero__title">2027 新年倒计时</h1>
+      </section>
+
+      <!-- 核心倒计时数字面板 -->
+      <section class="countdown-section" aria-label="倒计时面板">
+        <h2 class="sr-only">倒计时面板</h2>
+        <div class="countdown-board">
+          <div class="countdown-unit">
+            <span class="countdown-unit__value countdown-unit__value--days">00</span>
+            <span class="countdown-unit__label">DAYS · 天</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">
+            <span class="countdown-sep__dot"></span>
+            <span class="countdown-sep__dot"></span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-unit__value countdown-unit__value--hours">00</span>
+            <span class="countdown-unit__label">HOURS · 时</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">
+            <span class="countdown-sep__dot"></span>
+            <span class="countdown-sep__dot"></span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-unit__value countdown-unit__value--minutes">00</span>
+            <span class="countdown-unit__label">MINUTES · 分</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">
+            <span class="countdown-sep__dot"></span>
+            <span class="countdown-sep__dot"></span>
+          </div>
+          <div class="countdown-unit countdown-unit--seconds">
+            <span class="countdown-unit__value countdown-unit__value--seconds">00</span>
+            <span class="countdown-unit__label">SECONDS · 秒</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 到达或已过提示条 -->
+      <div class="countdown-status" hidden>
+        <span class="countdown-status__message">目标时刻已到达！</span>
+      </div>
+
+      <!-- 进度条（新年与自定义倒计时均展示） -->
+      <section class="countdown-progress" aria-label="时间进度">
+        <h2 class="sr-only">时间进度</h2>
+        <div class="countdown-progress__meta">
+          <span class="countdown-progress__label">2026 年度已走过</span>
+          <span class="countdown-progress__percent">0.00%</span>
+        </div>
+        <div class="countdown-progress__track">
+          <div class="countdown-progress__fill"></div>
+        </div>
+      </section>
+
+      <!-- 目标日期时间设置 -->
+      <section class="countdown-controls" aria-label="目标日期设置">
+        <div class="countdown-controls__header">
+          <div class="countdown-controls__intro">
+            <h2 class="countdown-controls__title">目标时间设置</h2>
+            <p class="countdown-controls__subtitle">选择日期（YYYY-MM-DD 00:00:00 格式，0-23时、0-59分、0-59秒）</p>
+          </div>
+          <button type="button" class="countdown-controls__reset">
+            重置为新年倒计时
+          </button>
+        </div>
+
+        <div class="countdown-controls__grid">
+          <div class="countdown-field">
+            <h3 class="countdown-field__heading">
+              <label class="countdown-field__label" for="countdown-date">目标日期与时间（24H）</label>
+            </h3>
+            <div class="countdown-datetime">
+              <div class="countdown-date">
+                <input type="text" id="countdown-date" class="countdown-date__input" placeholder="YYYY-MM-DD"
+                  inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="目标日期（年-月-日）">
+                <button type="button" class="countdown-date__picker-btn" title="打开日历" aria-label="打开日历选择日期">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </button>
+                <input type="date" class="countdown-date__native" tabindex="-1" aria-hidden="true">
+              </div>
+
+              <div class="countdown-time" role="group" aria-label="目标时间（24小时制 时 分 秒）">
+                <input type="text" class="countdown-time__seg countdown-time__seg--hour" maxlength="2"
+                  inputmode="numeric" autocomplete="off" aria-label="小时（00-23）">
+                <span class="countdown-time__colon" aria-hidden="true">:</span>
+                <input type="text" class="countdown-time__seg countdown-time__seg--minute" maxlength="2"
+                  inputmode="numeric" autocomplete="off" aria-label="分钟（00-59）">
+                <span class="countdown-time__colon" aria-hidden="true">:</span>
+                <input type="text" class="countdown-time__seg countdown-time__seg--second" maxlength="2"
+                  inputmode="numeric" autocomplete="off" aria-label="秒（00-59）">
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown-field">
+            <h3 class="countdown-field__heading">
+              <label class="countdown-field__label" for="countdown-label">倒计时标题（可选）</label>
+            </h3>
+            <input type="text" id="countdown-label" class="countdown-field__input" maxlength="32"
+              placeholder="例如：生日、旅行出发、纪念日">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="page-footer__meta countdown-clock">
+        <span class="countdown-clock__prefix">当前时间：</span>
+        <span class="countdown-clock__time">--</span>
+        <span class="countdown-clock__sep" aria-hidden="true">｜</span>
+        <span class="countdown-clock__lunar">--</span>
+      </div>
+      <span class="page-footer__aside">evetheodorov / countdown</span>
+    </footer>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/main.js"></script>
+  <script src="./main.js"></script>
+</body>
+
+</html>
